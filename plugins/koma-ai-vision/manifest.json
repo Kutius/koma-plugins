@@ -1,0 +1,54 @@
+{
+  "id": "koma-ai-vision",
+  "api": "^1.0",
+  "name": "AI 识图解读",
+  "version": "1.0.0",
+  "description": "将当前截图发送给多模态模型，一键解读内容、提取 Markdown 表格、识别公式或解释报错",
+  "runtime": "js",
+  "entry": "main.ts",
+  "slots": ["overlay.action"],
+  "timeout_ms": 45000,
+  "memory_limit_mb": 48,
+  "permissions": {
+    "network": ["api.openai.com"],
+    "clipboard": ["write"],
+    "secrets": ["apiKey"]
+  },
+  "settings": [
+    {
+      "key": "endpoint",
+      "type": "string",
+      "title": "API 地址",
+      "default": "https://api.openai.com/v1/chat/completions",
+      "placeholder": "支持 OpenAI / Gemini OpenAI 兼容 / 本地 Ollama",
+      "grants_network_host": true,
+      "required": true
+    },
+    {
+      "key": "model",
+      "type": "string",
+      "title": "多模态模型",
+      "default": "gpt-4o-mini",
+      "placeholder": "gpt-4o-mini / qwen2.5-vl / llava"
+    },
+    {
+      "key": "apiKey",
+      "type": "secret",
+      "title": "API Key",
+      "placeholder": "sk-...（本地模型可留空）"
+    },
+    {
+      "key": "mode",
+      "type": "select",
+      "title": "识图模式",
+      "default": "智能解读与总结",
+      "options": ["智能解读与总结", "提取表格 (Markdown)", "识别公式 (LaTeX)", "解释代码与报错"]
+    },
+    {
+      "key": "autoCopy",
+      "type": "bool",
+      "title": "自动复制结果",
+      "default": false
+    }
+  ]
+}

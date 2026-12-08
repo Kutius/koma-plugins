@@ -1,0 +1,30 @@
+{
+  "id": "koma-text-cleaner",
+  "api": "^1.0",
+  "name": "OCR 排版整理",
+  "version": "1.0.0",
+  "description": "纯离线整理 OCR 文本：智能合并断行、中英文与数字自动加空格，或一键提取所有链接与邮箱",
+  "runtime": "js",
+  "entry": "main.ts",
+  "slots": ["live_ocr.action"],
+  "timeout_ms": 5000,
+  "memory_limit_mb": 16,
+  "permissions": {
+    "clipboard": ["write"]
+  },
+  "settings": [
+    {
+      "key": "mode",
+      "type": "select",
+      "title": "整理模式",
+      "default": "智能排版",
+      "options": ["智能排版", "合并为单段", "提取链接与邮箱"]
+    },
+    {
+      "key": "cjkSpacing",
+      "type": "bool",
+      "title": "中英文/数字间自动加空格",
+      "default": true
+    }
+  ]
+}

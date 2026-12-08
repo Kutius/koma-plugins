@@ -1,0 +1,60 @@
+{
+  "id": "koma-webhook-uploader",
+  "api": "^1.0",
+  "name": "图床上传 (Webhook)",
+  "version": "1.0.0",
+  "description": "以 multipart/form-data 上传当前截图至兰空、PicGo 或自建图床，自动复制链接或 Markdown",
+  "runtime": "js",
+  "entry": "main.ts",
+  "slots": ["export.target", "overlay.action"],
+  "timeout_ms": 30000,
+  "memory_limit_mb": 32,
+  "permissions": {
+    "clipboard": ["write"],
+    "secrets": ["authHeader"]
+  },
+  "settings": [
+    {
+      "key": "uploadUrl",
+      "type": "string",
+      "title": "上传地址",
+      "placeholder": "https://img.example.com/api/v1/upload",
+      "grants_network_host": true,
+      "required": true
+    },
+    {
+      "key": "fileField",
+      "type": "string",
+      "title": "表单文件字段",
+      "default": "file",
+      "placeholder": "file / image"
+    },
+    {
+      "key": "urlJsonPath",
+      "type": "string",
+      "title": "返回链接 JSON 路径",
+      "default": "data.links.url",
+      "placeholder": "例如 url 或 data.url 或 data.links.url"
+    },
+    {
+      "key": "headerName",
+      "type": "string",
+      "title": "鉴权请求头",
+      "default": "Authorization",
+      "placeholder": "Authorization / X-API-Key"
+    },
+    {
+      "key": "authHeader",
+      "type": "secret",
+      "title": "鉴权密钥 / Token",
+      "placeholder": "Bearer your-token（可选）"
+    },
+    {
+      "key": "copyFormat",
+      "type": "select",
+      "title": "复制格式",
+      "default": "Markdown",
+      "options": ["Markdown", "纯链接"]
+    }
+  ]
+}
